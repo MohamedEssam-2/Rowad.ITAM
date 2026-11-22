@@ -9,7 +9,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Rowad.ITAM.Domain", "Rowad.
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Rowad.ITAM.Application", "Rowad.ITAM.Application\Rowad.ITAM.Application.csproj", "{83FFB7E9-2C5A-4888-83F7-C0FD0CC2167C}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Rowad.ITAM.Infrastruture", "Rowad.ITAM.Infrastruture\Rowad.ITAM.Infrastruture.csproj", "{4C9E83F1-3E34-4BC8-971F-964AF8F2D7C6}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Rowad.ITAM.Infrastructure", "Rowad.ITAM.Infrastruture\Rowad.ITAM.Infrastructure.csproj", "{4C9E83F1-3E34-4BC8-971F-964AF8F2D7C6}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
