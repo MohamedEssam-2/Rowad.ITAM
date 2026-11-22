@@ -17,6 +17,8 @@ namespace Rowad.ITAM.Infrastructure.Database.Configurations
             .IsRequired()
             .HasDefaultValue(true);
 
+            builder.Property(u => u.FullName).IsRequired().HasMaxLength(2000);
+
             // 1 : 0..1
             builder.HasOne(u => u.EmployeeProfile)
                 .WithOne(e => e.User)

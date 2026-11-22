@@ -24,9 +24,7 @@ namespace Rowad.ITAM.Infrastructure.Database.Configurations
                 .IsRequired()
                 .HasMaxLength(50);
 
-            builder.Property(e => e.FullName)
-                .IsRequired()
-                .HasMaxLength(200);
+
 
             builder.Property(e => e.JobTitle)
                 .HasMaxLength(150);

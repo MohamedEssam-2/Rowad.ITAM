@@ -12,7 +12,7 @@ using Rowad.ITAM.Infrastructure.Database;
 namespace Rowad.ITAM.Infrastructure.Database.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261122100930_InitailCreate")]
+    [Migration("20261122122228_InitailCreate")]
     partial class InitailCreate
     {
         /// <inheritdoc />
@@ -176,6 +176,11 @@ namespace Rowad.ITAM.Infrastructure.Database.Migrations
 
                     b.Property<bool>("EmailConfirmed")
                         .HasColumnType("bit");
+
+                    b.Property<string>("FullName")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
 
                     b.Property<bool>("IsActive")
                         .ValueGeneratedOnAdd()
@@ -651,11 +656,6 @@ namespace Rowad.ITAM.Infrastructure.Database.Migrations
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
-
-                    b.Property<string>("FullName")
-                        .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
 
                     b.Property<DateTime?>("HireDate")
                         .HasColumnType("date");

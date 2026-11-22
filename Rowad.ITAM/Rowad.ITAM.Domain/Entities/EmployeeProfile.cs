@@ -13,8 +13,6 @@ namespace Rowad.ITAM.Domain.Entities
 
     public string EmployeeNumber { get; set; } = string.Empty;
 
-    public string FullName { get; set; } = string.Empty;
-
     public string? JobTitle { get; set; }
 
     public int DepartmentId { get; set; }

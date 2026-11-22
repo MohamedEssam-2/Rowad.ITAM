@@ -9,6 +9,7 @@ namespace Rowad.ITAM.Domain.Entities
 {
     public class ApplicationUser : IdentityUser
     {
+        public string FullName { get; set; } = string.Empty;
         public bool IsActive { get; set; } = true;
 
         public EmployeeProfile? EmployeeProfile { get; set; }
