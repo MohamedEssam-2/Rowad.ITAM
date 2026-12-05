@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Rowad.ITAM.Domain.Shared
 {
@@ -13,5 +14,9 @@ namespace Rowad.ITAM.Domain.Shared
         {
             Data = data;
         }
+        public static ResultT<T> Success(T data)=> new ResultT<T>(true, data);
+        public static ResultT<T> Failure(string errorMessage, ErrorType errorType = ErrorType.Failure) => new ResultT<T>(false, default, errorType, errorMessage);
+
+
     }
 }

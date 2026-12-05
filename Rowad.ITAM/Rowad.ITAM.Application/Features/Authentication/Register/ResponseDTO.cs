@@ -1,0 +1,15 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Rowad.ITAM.Application.Features.Authentication.Register
+{
+    public class ResponseDTO
+    {
+        public string Message { get; set; } = null!;
+        public string UserId { get; set; }
+        public string Email { get; set; } = null!;
+    }
+}
