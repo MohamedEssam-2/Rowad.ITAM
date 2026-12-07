@@ -1,5 +1,7 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+using Rowad.ITAM.Application.Comman.Interface;
 using Rowad.ITAM.Application.Features.Authentication.Users.Queries.Shared;
 using Rowad.ITAM.Domain.Entities;
 using Rowad.ITAM.Domain.Shared;
@@ -12,7 +14,7 @@ using System.Threading.Tasks;
 
 namespace Rowad.ITAM.Application.Features.Authentication.Users.Commands.EditUser
 {
-    public class EditUserHandler (UserManager<ApplicationUser> _userManager) : IRequestHandler<EditUserCommand, ResultT<UserResponse>>
+    public class EditUserHandler (IApplicationDbContext _context,UserManager<ApplicationUser> _userManager) : IRequestHandler<EditUserCommand, ResultT<UserResponse>>
     {
         public async Task<ResultT<UserResponse>> Handle(EditUserCommand request, CancellationToken cancellationToken)
         {
@@ -29,6 +31,13 @@ namespace Rowad.ITAM.Application.Features.Authentication.Users.Commands.EditUser
 
             if (request.IsActive.HasValue)
             {
+                var isEmployeeDeleted = await _context.EmployeeProfile.AnyAsync(e => e.UserId == user.Id && e.IsDeleted, cancellationToken);
+
+                if (isEmployeeDeleted && request.IsActive.Value)
+                {
+                    return ResultT<UserResponse>.Failure("Cannot activate a deleted employee.",ErrorType.Conflict);
+                }
+
                 user.IsActive = request.IsActive.Value;
             }
 

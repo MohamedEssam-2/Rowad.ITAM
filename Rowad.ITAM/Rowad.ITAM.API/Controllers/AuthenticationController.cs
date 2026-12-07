@@ -26,6 +26,7 @@ namespace Rowad.ITAM.API.Controllers
     public class AuthenticationController (IMediator _mediator ) :AppControllerBase
     {
         [HttpPost ("Register")]
+        [Authorize(Roles = "Admin,ITStaff")]
         public async Task<IActionResult> Register( [FromBody] RegisterCommand command)
         {
             var result = await _mediator.Send(command);
@@ -33,13 +34,15 @@ namespace Rowad.ITAM.API.Controllers
         }
 
         [HttpPost("Login")]
+        [AllowAnonymous]
         public async Task <IActionResult> Login([FromBody] LoginCommand command)
         {
             var result = await _mediator.Send(command);
             return HandleResult(result);
         }
-
+        
         [HttpGet("EmailConfirmation")]
+        [AllowAnonymous]
         public async Task<IActionResult> GetEmailConfirmation([FromQuery] ConfirmEmailCommand command)
         {
             var result = await _mediator.Send(command);
@@ -47,6 +50,7 @@ namespace Rowad.ITAM.API.Controllers
         }
 
         [HttpPost("ResendEmailConfirmation")]
+        [AllowAnonymous]
         public async Task<IActionResult> SendEmailCofirmation(ResendEmailConfirmationCommand command)
         {
             var result = await _mediator.Send(command);
@@ -55,6 +59,7 @@ namespace Rowad.ITAM.API.Controllers
 
 
         [HttpPost("password/forgot")]
+        [AllowAnonymous]
         public async Task<IActionResult> ForgotPassword([FromBody] ForgetPasswordCommand command)
         {
             var result = await _mediator.Send(command);
@@ -74,6 +79,7 @@ namespace Rowad.ITAM.API.Controllers
         }
 
         [HttpPost("password/reset")]
+        [AllowAnonymous]
         public async Task<IActionResult> ResetPassword([FromBody] ResetPasswordCommand command)
         {
             var result = await _mediator.Send(command);
@@ -90,6 +96,7 @@ namespace Rowad.ITAM.API.Controllers
 
 
         [HttpGet("Users")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> GetAllUsers([FromQuery] GetAllUserQuery query, CancellationToken cancellationToken)
         {
             var users = await _mediator.Send(query, cancellationToken);
@@ -98,6 +105,7 @@ namespace Rowad.ITAM.API.Controllers
         }
 
         [HttpGet("Users/{Id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> GetUserById(string Id, CancellationToken cancellationToken)
         {
             var query = new GetUserByIdQuery(Id);
@@ -108,22 +116,13 @@ namespace Rowad.ITAM.API.Controllers
 
 
         [HttpPatch("Users/{Id}")]
-        public async Task<IActionResult> DeleteUser(string Id , EditUserRequest request , CancellationToken cancellationToken)
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> UpdateUser(string Id , EditUserRequest request , CancellationToken cancellationToken)
         {
             var command = new EditUserCommand(Id, request.FullName, request.IsActive);
             var result = await _mediator.Send(command , cancellationToken);
             return HandleResult(result);
         }
-
-        //[HttpDelete("Users/{userId}")]
-        //public async Task<IActionResult> DeleteUser(string userId)
-        //{
-        //    var command = new DeleteUserCommand(userId);
-
-        //    var result = await _mediator.Send(command);
-
-        //    return HandleResult(result);
-        //}
 
         [Authorize]
         [HttpGet("Users/me")]

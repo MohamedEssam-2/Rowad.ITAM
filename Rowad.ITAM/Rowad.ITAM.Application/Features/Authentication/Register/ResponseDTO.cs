@@ -8,8 +8,8 @@ namespace Rowad.ITAM.Application.Features.Authentication.Register
 {
     public class ResponseDTO
     {
-        public string Message { get; set; } = null!;
-        public string UserId { get; set; }
+        public string UserId { get; set; } = null!;
         public string Email { get; set; } = null!;
+        public string Message { get; set; } = null!;
     }
 }

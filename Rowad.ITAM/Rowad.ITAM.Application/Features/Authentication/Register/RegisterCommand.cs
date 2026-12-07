@@ -12,6 +12,7 @@ public sealed record RegisterCommand(
     string FullName,
     string Email,
     string Password,
+    string? PhoneNumber,
     string? EmployeeNumber,
     string? JobTitle,
     int DepartmentId,

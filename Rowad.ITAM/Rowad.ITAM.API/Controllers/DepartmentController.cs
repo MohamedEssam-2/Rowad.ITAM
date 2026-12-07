@@ -23,7 +23,7 @@ namespace Rowad.ITAM.API.Controllers
         }
 
         [HttpGet]
-        [Authorize]
+        [Authorize(Roles = "Admin,ITStaff,Manager")]
         public async Task<IActionResult> GetAllDepartments([FromQuery] GetAllDepartmentQuery query,CancellationToken cancellationToken)
         {
             var result = await _mediator.Send(query, cancellationToken);
@@ -31,7 +31,7 @@ namespace Rowad.ITAM.API.Controllers
         }
 
         [HttpGet("{Id:int}")]
-        [Authorize]
+        [Authorize(Roles = "Admin,ITStaff,Manager")]
         public async Task<IActionResult> GetDepartmentById( int Id ,CancellationToken cancellationToken)
         {
             var dep = new GetDepartmentByIdQuery(Id) ;
@@ -39,8 +39,8 @@ namespace Rowad.ITAM.API.Controllers
             return HandleResult(result);
         }
 
-        [HttpPatch]
-        //[Authorize(Roles = "Admin")]
+        [HttpPatch("{Id:int}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> UpdateDepartment(int Id, UpdateDepartmentRequest request, CancellationToken cancellationToken)
         {
             var updateCommand = new UpdateDepartmentCommand(Id, request.Name, request.Code, request.Description, request.IsActive);
@@ -57,8 +57,8 @@ namespace Rowad.ITAM.API.Controllers
             return HandleResult(result);
         }
 
-        [HttpGet("Employees")]
-        //[Authorize]
+        [HttpGet("Id/Employees")]
+        [Authorize(Roles = "Admin,ITStaff,Manager")]
         public async Task<IActionResult> GetAllEmplooyesByDepId([FromQuery] GetAllEmployeesByDepIdQuery query, CancellationToken cancellationToken)
         {
             var result = await _mediator.Send(query);

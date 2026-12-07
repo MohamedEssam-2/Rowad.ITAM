@@ -24,14 +24,14 @@ namespace Rowad.ITAM.Application.Features.Authentication.Register
                 return ResultT<ResponseDTO>.Failure($"A user with this email {request.Email} already exists.", ErrorType.Conflict);
             }
 
-            var EmpNumberResult = await _context.EmployeeProfile.FirstOrDefaultAsync(e => e.EmployeeNumber == request.EmployeeNumber, ct);
-            if (EmpNumberResult is not null)
+            var existingPhone = await _userManager.Users.AnyAsync(u => u.PhoneNumber == request.PhoneNumber, ct);
+            if (existingPhone)
             {
-                return ResultT<ResponseDTO>.Failure("Employee number already exists.", ErrorType.Conflict);
+                return ResultT<ResponseDTO>.Failure("Phone number already exists.",ErrorType.Conflict);
             }
 
-            var DepReult = await _context.Departments.FirstOrDefaultAsync(d => d.Id == request.DepartmentId);
-            if (DepReult == null)
+            var dep = await _context.Departments.FirstOrDefaultAsync(d => d.Id == request.DepartmentId);
+            if (dep == null)
             {
                 return ResultT<ResponseDTO>.Failure($"Cant Find Department With this id : {request.DepartmentId}", ErrorType.NotFound);
             }
@@ -41,7 +41,7 @@ namespace Rowad.ITAM.Application.Features.Authentication.Register
                 Email = request.Email,  
                 FullName = request.FullName,
                 IsActive = true,
-                PhoneNumber=request.EmployeeNumber
+                PhoneNumber=request.PhoneNumber
             };
 
             var result = await _userManager.CreateAsync(user, request.Password);

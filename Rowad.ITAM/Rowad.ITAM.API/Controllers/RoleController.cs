@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Http.HttpResults; 
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http.HttpResults; 
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -9,6 +10,7 @@ namespace Rowad.ITAM.API.Controllers
 {
     [Route("api/[controller]")]
     [Produces("application/json")]
+    [Authorize(Roles = "Admin")]
     public class RoleController(UserManager<ApplicationUser> _userManager,RoleManager<IdentityRole> _roleManager) : AppControllerBase
     {
         [HttpGet]

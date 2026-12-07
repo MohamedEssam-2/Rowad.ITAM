@@ -24,7 +24,7 @@ public sealed class RegisterValidator : AbstractValidator<RegisterCommand>
             .WithMessage("Password must be between 8 and 128 characters.");
 
 
-        RuleFor(command => command.EmployeeNumber)
+        RuleFor(command => command.PhoneNumber)
             .NotEmpty()
             .MinimumLength(8)
             .MaximumLength(12)
@@ -32,6 +32,9 @@ public sealed class RegisterValidator : AbstractValidator<RegisterCommand>
             .Matches(@"^[0-9]+$")
             .WithMessage("Employee number must contain digits only.");
 
+        RuleFor(command => command.EmployeeNumber)
+            .MinimumLength(1)
+            .MaximumLength(50);
 
         RuleFor(command => command.JobTitle)
             .MaximumLength(150)
