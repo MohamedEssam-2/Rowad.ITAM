@@ -14,8 +14,6 @@ namespace Rowad.ITAM.Application.Features.Employee.Queris.GetAllEmplloyees
     {
         public async Task<ResultT<PaginatedList<EmployeeResponse>>> Handle(GetAllEmployeesQuery request,CancellationToken cancellationToken)
         {
-            var query = _context.EmployeeProfile.AsNoTracking();
-
             var userId = _currentUserService.UserId;
 
             if (string.IsNullOrEmpty(userId))
@@ -29,6 +27,9 @@ namespace Rowad.ITAM.Application.Features.Employee.Queris.GetAllEmplloyees
             {
                 return ResultT<PaginatedList<EmployeeResponse>>.Failure("User is not authorized.", ErrorType.NotFound);
             }
+
+            var query = _context.EmployeeProfile.AsNoTracking();
+
 
             var roles = await _userManager.GetRolesAsync(user);
 

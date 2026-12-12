@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace Rowad.ITAM.Application.Features.Department.Queries.GetAllDepartment
 {
-    public record GetAllDepartmentQuery(int PageSize = 5 , int PageIndex = 1 , string? Search = null ) : IRequest<ResultT<PaginatedList<DepatmentQueryResponse>>>
+    public record GetAllDepartmentQuery(int PageSize = 5 , int PageIndex = 1 , string? Search = null ,bool? IsActive =true ) : IRequest<ResultT<PaginatedList<DepatmentQueryResponse>>>
     {
     }
 }

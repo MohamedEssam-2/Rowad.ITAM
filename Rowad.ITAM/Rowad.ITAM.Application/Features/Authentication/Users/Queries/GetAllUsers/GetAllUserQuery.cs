@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace Rowad.ITAM.Application.Features.Authentication.Users.Queries.GetAllUsers
 {
-    public record GetAllUserQuery (int PageSize = 5, int PageIndex = 1, string? Search = null) :IRequest<ResultT<PaginatedList<UserResponse>>>
+    public record GetAllUserQuery (int PageSize = 5, int PageIndex = 1, string? Search = null ,bool? IsActive =true) :IRequest<ResultT<PaginatedList<UserResponse>>>
     {
     }
 }

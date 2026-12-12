@@ -26,6 +26,11 @@ namespace Rowad.ITAM.Application.Features.Authentication.Users.Queries.GetAllUse
                  query = query.Where(u => u.FullName.Contains(request.Search.Trim()));
             }
 
+            if (request.IsActive.HasValue)
+            {
+                query = query.Where(x => x.IsActive == request.IsActive.Value);
+            }
+
             var users = await  query
                 .Skip((request.PageIndex-1)*request.PageSize)
                 .Take(request.PageSize)

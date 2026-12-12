@@ -27,10 +27,10 @@ public sealed class RegisterValidator : AbstractValidator<RegisterCommand>
         RuleFor(command => command.PhoneNumber)
             .NotEmpty()
             .MinimumLength(8)
-            .MaximumLength(12)
+            .MaximumLength(11)
             .WithMessage("Phone number must be a valid international phone number.")
             .Matches(@"^[0-9]+$")
-            .WithMessage("Employee number must contain digits only.");
+            .WithMessage("Employee Phone must contain digits only.");
 
         RuleFor(command => command.EmployeeNumber)
             .MinimumLength(1)

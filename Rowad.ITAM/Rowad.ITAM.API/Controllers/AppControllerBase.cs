@@ -1,6 +1,6 @@
 ﻿using Rowad.ITAM.Domain.Shared;
 using Microsoft.AspNetCore.Mvc;
-
+using Rowad.ITAM.Domain.Shared;
 
 namespace Rowad.ITAM.API.Controllers
 {
