@@ -2,7 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using Rowad.ITAM.Application.Comman.Interface;
 using Rowad.ITAM.Application.Comman.Pagination;
-using Rowad.ITAM.Application.Features.AssetCategory.Queries.Shared;
+using Rowad.ITAM.Application.Features.AssetCategory.Shared;
 using Rowad.ITAM.Domain.Shared;
 using System;
 using System.Collections.Generic;
@@ -21,7 +21,7 @@ namespace Rowad.ITAM.Application.Features.AssetCategory.Queries.GetAssetCategory
             {
                 return ResultT<AssetCategoryResponse>.Failure("User is not authorized.", ErrorType.Unauthorized);
             }
-            var query = _context.AssetCategories.AsNoTracking().Where(a => a.IsActive);
+            var query = _context.AssetCategories.AsNoTracking();
             var assestCategory = await query.Where(a => a.Id == request.Id)
                                  .Select(x => new AssetCategoryResponse(
                                      x.Id,

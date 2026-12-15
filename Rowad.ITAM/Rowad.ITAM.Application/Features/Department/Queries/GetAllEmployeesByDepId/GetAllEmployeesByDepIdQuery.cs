@@ -1,6 +1,5 @@
 ﻿using MediatR;
 using Rowad.ITAM.Application.Comman.Pagination;
-using Rowad.ITAM.Application.Features.Department.Queries.Shared;
 using Rowad.ITAM.Domain.Shared;
 using System;
 using System.Collections.Generic;

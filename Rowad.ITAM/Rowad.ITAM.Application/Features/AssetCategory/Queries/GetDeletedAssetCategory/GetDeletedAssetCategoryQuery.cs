@@ -1,7 +1,7 @@
 ﻿
 using MediatR;
 using Rowad.ITAM.Application.Comman.Pagination;
-using Rowad.ITAM.Application.Features.AssetCategory.Queries.Shared;
+using Rowad.ITAM.Application.Features.AssetCategory.Shared;
 using Rowad.ITAM.Domain.Shared;
 
 namespace Rowad.ITAM.Application.Features.AssetCategory.Queries.GetDeletedAssetCategory

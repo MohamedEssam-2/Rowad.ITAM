@@ -4,14 +4,15 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Rowad.ITAM.Application.Features.Department.Queries.Shared
+namespace Rowad.ITAM.Application.Features.Department.Shared
 { 
-    public record DepatmentQueryResponse(
+    public record DepatmentResponse(
         int Id,
         string Name,
         string Code,
         string Description,
-        bool IsActive
+        bool IsActive,
+        bool IsDeleted
         );
     
 }

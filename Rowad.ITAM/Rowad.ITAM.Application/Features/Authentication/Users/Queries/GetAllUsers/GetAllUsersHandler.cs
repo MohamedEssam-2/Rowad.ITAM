@@ -3,7 +3,6 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Rowad.ITAM.Application.Comman.Pagination;
 using Rowad.ITAM.Application.Features.Authentication.Users.Queries.Shared;
-using Rowad.ITAM.Application.Features.Department.Queries.Shared;
 using Rowad.ITAM.Domain.Entities;
 using Rowad.ITAM.Domain.Shared;
 using System;

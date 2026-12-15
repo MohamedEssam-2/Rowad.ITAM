@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Rowad.ITAM.Application.Comman.Interface;
 using Rowad.ITAM.Application.Comman.Pagination;
-using Rowad.ITAM.Application.Features.Department.Queries.Shared;
+using Rowad.ITAM.Application.Features.Department.Shared;
 using Rowad.ITAM.Domain.Entities;
 using Rowad.ITAM.Domain.Shared;
 
@@ -14,29 +14,28 @@ namespace Rowad.ITAM.Application.Features.Department.Queries.GetAllDepartment
         IApplicationDbContext _context,
         ICurrentUserService _currentUserService,
         UserManager<ApplicationUser> _userManager)
-        : IRequestHandler<GetAllDepartmentQuery, ResultT<PaginatedList<DepatmentQueryResponse>>>
+        : IRequestHandler<GetAllDepartmentQuery, ResultT<PaginatedList<DepatmentResponse>>>
     {
-        public async Task<ResultT<PaginatedList<DepatmentQueryResponse>>> Handle(GetAllDepartmentQuery request,CancellationToken cancellationToken)
+        public async Task<ResultT<PaginatedList<DepatmentResponse>>> Handle(GetAllDepartmentQuery request,CancellationToken cancellationToken)
         {
             var userId = _currentUserService.UserId;
 
             if (string.IsNullOrEmpty(userId))
             {
-                return ResultT<PaginatedList<DepatmentQueryResponse>>.Failure("User is not authorized.", ErrorType.Unauthorized);
+                return ResultT<PaginatedList<DepatmentResponse>>.Failure("User is not authorized.", ErrorType.Unauthorized);
             }
 
             var user = await _userManager.FindByIdAsync(userId);
 
             if (user == null)
             {
-                return ResultT<PaginatedList<DepatmentQueryResponse>>.Failure("User not found.", ErrorType.NotFound);
+                return ResultT<PaginatedList<DepatmentResponse>>.Failure("User not found.", ErrorType.NotFound);
             }
 
             var roles = await _userManager.GetRolesAsync(user);
 
             var query = _context.Departments
-                .AsNoTracking()
-                .Where(d => d.IsActive);
+                .AsNoTracking();
 
             // Manager can only see departments that contain their direct employees.
             if (roles.Contains("Manager") &&!roles.Contains("Admin") &&!roles.Contains("ITstaff"))
@@ -48,7 +47,7 @@ namespace Rowad.ITAM.Application.Features.Department.Queries.GetAllDepartment
 
                 if (managerId == null)
                 {
-                    return ResultT<PaginatedList<DepatmentQueryResponse>>.Failure("Manager profile not found.", ErrorType.NotFound);
+                    return ResultT<PaginatedList<DepatmentResponse>>.Failure("Manager profile not found.", ErrorType.NotFound);
                 }
 
                 query = query.Where(d =>d.Employees.Any(e => e.ManagerId == managerId));
@@ -72,16 +71,17 @@ namespace Rowad.ITAM.Application.Features.Department.Queries.GetAllDepartment
                 .OrderBy(d => d.Id)
                 .Skip((request.PageIndex - 1) * request.PageSize)
                 .Take(request.PageSize)
-                .Select(d => new DepatmentQueryResponse(
+                .Select(d => new DepatmentResponse(
                     d.Id,
                     d.Name,
                     d.Code,
                     d.Description ?? "No Description",
-                    d.IsActive
+                    d.IsActive,
+                    d.IsDeleted
                 ))
                 .ToListAsync(cancellationToken);
 
-            var response = new PaginatedList<DepatmentQueryResponse>
+            var response = new PaginatedList<DepatmentResponse>
             {
                 TotalCount = totalCount,
                 PageIndex = request.PageIndex,
@@ -89,7 +89,7 @@ namespace Rowad.ITAM.Application.Features.Department.Queries.GetAllDepartment
                 Data = departments
             };
 
-            return ResultT<PaginatedList<DepatmentQueryResponse>>.Success(response);
+            return ResultT<PaginatedList<DepatmentResponse>>.Success(response);
         }
     }
 }

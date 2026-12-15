@@ -1,7 +1,7 @@
 ﻿using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Rowad.ITAM.Application.Comman.Interface;
-using Rowad.ITAM.Application.Features.AssetCategory.Commands.Shared;
+using Rowad.ITAM.Application.Features.AssetCategory.Shared;
 using Rowad.ITAM.Domain.Shared;
 using System;
 using System.Collections.Generic;
@@ -11,32 +11,32 @@ using System.Threading.Tasks;
 
 namespace Rowad.ITAM.Application.Features.AssetCategory.Commands.DeleteAssetCategory
 {
-    public class DeleteAssetCategoryHandler (IApplicationDbContext _context , ICurrentUserService _currentUser) : IRequestHandler<DeleteAssetCategoryCommand, ResultT<AssetCategoryCommandResponse>>
+    public class DeleteAssetCategoryHandler (IApplicationDbContext _context , ICurrentUserService _currentUser) : IRequestHandler<DeleteAssetCategoryCommand, ResultT<AssetCategoryResponse>>
     {
-        public async Task<ResultT<AssetCategoryCommandResponse>> Handle(DeleteAssetCategoryCommand request, CancellationToken cancellationToken)
+        public async Task<ResultT<AssetCategoryResponse>> Handle(DeleteAssetCategoryCommand request, CancellationToken cancellationToken)
         {
             var userId = _currentUser.UserId;
             if (string.IsNullOrWhiteSpace(userId))
             {
-                return ResultT<AssetCategoryCommandResponse>.Failure("User is not authorized.", ErrorType.Unauthorized);
+                return ResultT<AssetCategoryResponse>.Failure("User is not authorized.", ErrorType.Unauthorized);
             }
 
             var category = await _context.AssetCategories.FirstOrDefaultAsync(c => c.Id == request.Id);
             if (category == null)
             {
-                return ResultT<AssetCategoryCommandResponse>.Failure("category is not Found.", ErrorType.NotFound);
+                return ResultT<AssetCategoryResponse>.Failure("category is not Found.", ErrorType.NotFound);
             }
 
             var hasAssest = await _context.Assets.AnyAsync(a => a.CategoryId == request.Id);
             if (hasAssest)
             {
-                return ResultT<AssetCategoryCommandResponse>.Failure("Cant Delete This Category Becuase Non-Deleted Asset Use It .", ErrorType.Conflict);
+                return ResultT<AssetCategoryResponse>.Failure("Cant Delete This Category Becuase Non-Deleted Asset Use It .", ErrorType.Conflict);
             }
 
             var hasRequests = await _context.AssetRequests.AnyAsync(r => r.CategoryId == request.Id);
             if (hasRequests)
             {
-               return ResultT<AssetCategoryCommandResponse>.Failure("Cant Delete This Category Becuase Non-Deleted Asset Request Use It .", ErrorType.Conflict);
+               return ResultT<AssetCategoryResponse>.Failure("Cant Delete This Category Becuase Non-Deleted Asset Request Use It .", ErrorType.Conflict);
             }
 
             category.IsDeleted = true;
@@ -46,9 +46,8 @@ namespace Rowad.ITAM.Application.Features.AssetCategory.Commands.DeleteAssetCate
             
             await _context.SaveChangesAsync(cancellationToken);
 
-            var response = new AssetCategoryCommandResponse
+            var response = new AssetCategoryResponse
                 (
-                 "Asset Category Deleted Successfully . ",
                   category.Id,
                   category.Name,
                   category.Description,
@@ -56,7 +55,7 @@ namespace Rowad.ITAM.Application.Features.AssetCategory.Commands.DeleteAssetCate
                   category.IsDeleted
                 );
 
-            return ResultT<AssetCategoryCommandResponse>.Success(response);
+            return ResultT<AssetCategoryResponse>.Success(response);
 
 
 

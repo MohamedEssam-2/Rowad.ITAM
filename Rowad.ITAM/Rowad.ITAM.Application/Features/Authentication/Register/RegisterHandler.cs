@@ -35,6 +35,10 @@ namespace Rowad.ITAM.Application.Features.Authentication.Register
             {
                 return ResultT<ResponseDTO>.Failure($"Cant Find Department With this id : {request.DepartmentId}", ErrorType.NotFound);
             }
+            if (!dep.IsActive)
+            {
+                return ResultT<ResponseDTO>.Failure("Cannot register employee under an inactive department.",ErrorType.Validation);
+            }
             var user = new ApplicationUser
             {
                 UserName = request.Email,

@@ -4,21 +4,21 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Rowad.ITAM.Application.Comman.Interface;
 using Rowad.ITAM.Application.Comman.Pagination;
-using Rowad.ITAM.Application.Features.Department.Queries.Shared;
+using Rowad.ITAM.Application.Features.Department.Shared;
 using Rowad.ITAM.Domain.Entities;
 using Rowad.ITAM.Domain.Shared;
 
 namespace Rowad.ITAM.Application.Features.Department.Queries.GetDeletedDepartment
 {
-    public class GetDeletedDepartmentHandler(IApplicationDbContext _context,ICurrentUserService _currentUserService,UserManager<ApplicationUser> _userManager) : IRequestHandler<GetDeletedDepartmentQuery, ResultT<PaginatedList<DepatmentQueryResponse>>>
+    public class GetDeletedDepartmentHandler(IApplicationDbContext _context,ICurrentUserService _currentUserService,UserManager<ApplicationUser> _userManager) : IRequestHandler<GetDeletedDepartmentQuery, ResultT<PaginatedList<DepatmentResponse>>>
     {
-        public async Task<ResultT<PaginatedList<DepatmentQueryResponse>>> Handle(GetDeletedDepartmentQuery request,CancellationToken cancellationToken)
+        public async Task<ResultT<PaginatedList<DepatmentResponse>>> Handle(GetDeletedDepartmentQuery request,CancellationToken cancellationToken)
         {
             var userId = _currentUserService.UserId;
 
             if (string.IsNullOrWhiteSpace(userId))
             {
-                return ResultT<PaginatedList<DepatmentQueryResponse>>.Failure("User is not authorized.",ErrorType.Unauthorized);
+                return ResultT<PaginatedList<DepatmentResponse>>.Failure("User is not authorized.",ErrorType.Unauthorized);
             }
 
             var query = _context.Departments
@@ -38,16 +38,17 @@ namespace Rowad.ITAM.Application.Features.Department.Queries.GetDeletedDepartmen
                 .OrderBy(d => d.Id)
                 .Skip((request.PageIndex - 1) * request.PageSize)
                 .Take(request.PageSize)
-                .Select(d => new DepatmentQueryResponse(
+                .Select(d => new DepatmentResponse(
                     d.Id,
                     d.Name,
                     d.Code,
                     d.Description ?? "No Description",
-                    d.IsActive
+                    d.IsActive,
+                    d.IsDeleted
                 ))
                 .ToListAsync(cancellationToken);
 
-            var response = new PaginatedList<DepatmentQueryResponse>
+            var response = new PaginatedList<DepatmentResponse>
             {
                 TotalCount = totalCount,
                 PageIndex = request.PageIndex,
@@ -55,7 +56,7 @@ namespace Rowad.ITAM.Application.Features.Department.Queries.GetDeletedDepartmen
                 Data = departments
             };
 
-            return ResultT<PaginatedList<DepatmentQueryResponse>>.Success(response);
+            return ResultT<PaginatedList<DepatmentResponse>>.Success(response);
         }
     }
 }
