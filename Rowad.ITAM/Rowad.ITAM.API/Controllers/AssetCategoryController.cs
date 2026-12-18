@@ -26,7 +26,7 @@ namespace Rowad.ITAM.API.Controllers
         }
 
         [HttpGet]
-        [Authorize(Roles = "Admin,ITStaff,Manager")]
+        [Authorize]
         public async Task<IActionResult> GetAllAssetCategory([FromQuery] GetAllAssetCategoryQuery query, CancellationToken cancellationToken)
         {
 
@@ -44,7 +44,7 @@ namespace Rowad.ITAM.API.Controllers
 
 
         [HttpGet("{Id:int}")]
-        [Authorize(Roles = "Admin,ITStaff,Manager")]
+        [Authorize]
         public async Task<IActionResult> GetAssetCategoryById(int Id, CancellationToken cancellationToken)
         {
             var category = new GetAssetCategoryByIdQuery(Id);

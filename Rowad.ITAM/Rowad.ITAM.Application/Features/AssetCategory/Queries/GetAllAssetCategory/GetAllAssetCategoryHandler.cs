@@ -25,6 +25,12 @@ namespace Rowad.ITAM.Application.Features.AssetCategory.Queries.GetAllAssetCateg
             }
 
             var query = _context.AssetCategories.AsNoTracking();
+
+            if (_currentUser.Role == "Employee")
+            {
+                query = query.Where(c => c.IsActive);
+            }
+
             if (!string.IsNullOrWhiteSpace(request.Search))
             {
                 var search = request.Search.Trim();
