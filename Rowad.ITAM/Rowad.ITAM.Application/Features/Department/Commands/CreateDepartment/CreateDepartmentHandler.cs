@@ -11,21 +11,21 @@ using System.Text;
 using System.Threading.Tasks;
 namespace Rowad.ITAM.Application.Features.Department.Commands.CreateDepatment
 {
-    public class CreateDepartmentHandler(IApplicationDbContext _context , ICurrentUserService _currentUser) : IRequestHandler<CreateDepartmentCommand, ResultT<DepatmentResponse>>
+    public class CreateDepartmentHandler(IApplicationDbContext _context , ICurrentUserService _currentUser) : IRequestHandler<CreateDepartmentCommand, ResultT<DepartmentResponse>>
     {
-        public async Task<ResultT<DepatmentResponse>> Handle(CreateDepartmentCommand request, CancellationToken cancellationToken)
+        public async Task<ResultT<DepartmentResponse>> Handle(CreateDepartmentCommand request, CancellationToken cancellationToken)
         {
             var userId = _currentUser.UserId;
             if (string.IsNullOrWhiteSpace(userId))
             {
-                return ResultT<DepatmentResponse>.Failure("User is not authorized.",ErrorType.Unauthorized);
+                return ResultT<DepartmentResponse>.Failure("User is not authorized.",ErrorType.Unauthorized);
             }
 
             var DepExists = await _context.Departments.AnyAsync(x => x.Name == request.Name || x.Code == request.Code, cancellationToken);
 
             if (DepExists)
             {
-                return ResultT<DepatmentResponse>.Failure("Department Name already exists.", ErrorType.Conflict);
+                return ResultT<DepartmentResponse>.Failure("Department Name already exists.", ErrorType.Conflict);
             }
             var dep = new Rowad.ITAM.Domain.Entities.Department 
             {
@@ -38,7 +38,7 @@ namespace Rowad.ITAM.Application.Features.Department.Commands.CreateDepatment
             _context.Departments.Add(dep);
            await _context.SaveChangesAsync(cancellationToken);
 
-            var response = new DepatmentResponse
+            var response = new DepartmentResponse
                 (
                    dep.Id , 
                    dep.Name,
@@ -48,7 +48,7 @@ namespace Rowad.ITAM.Application.Features.Department.Commands.CreateDepatment
                    dep.IsDeleted
                 );
 
-            return ResultT<DepatmentResponse>.Success(response);
+            return ResultT<DepartmentResponse>.Success(response);
 
         }
     }

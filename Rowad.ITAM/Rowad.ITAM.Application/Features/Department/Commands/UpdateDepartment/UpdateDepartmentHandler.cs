@@ -10,20 +10,20 @@ using System.Threading.Tasks;
 
 namespace Rowad.ITAM.Application.Features.Department.Commands.UpdateDepartment
 {
-    public class UpdateDepartmentHandler( IApplicationDbContext _context, ICurrentUserService _currentUser) : IRequestHandler<UpdateDepartmentCommand, ResultT<DepatmentResponse>>
+    public class UpdateDepartmentHandler( IApplicationDbContext _context, ICurrentUserService _currentUser) : IRequestHandler<UpdateDepartmentCommand, ResultT<DepartmentResponse>>
     {
-        public async Task<ResultT<DepatmentResponse>> Handle(UpdateDepartmentCommand request, CancellationToken cancellationToken)
+        public async Task<ResultT<DepartmentResponse>> Handle(UpdateDepartmentCommand request, CancellationToken cancellationToken)
         {
             var userId = _currentUser.UserId;
             if (string.IsNullOrWhiteSpace(userId))
             {
-                return ResultT<DepatmentResponse>.Failure("User is not authorized.", ErrorType.Unauthorized);
+                return ResultT<DepartmentResponse>.Failure("User is not authorized.", ErrorType.Unauthorized);
             }
 
             var dep = _context.Departments.FirstOrDefault(d => d.Id == request.Id);
             if(dep == null)
             {
-                return ResultT<DepatmentResponse>.Failure($"Department With This Id Is Not Found {request.Id} .", ErrorType.NotFound);
+                return ResultT<DepartmentResponse>.Failure($"Department With This Id Is Not Found {request.Id} .", ErrorType.NotFound);
             }
 
             if(request.Name != null)
@@ -52,7 +52,7 @@ namespace Rowad.ITAM.Application.Features.Department.Commands.UpdateDepartment
 
             await _context.SaveChangesAsync(cancellationToken);
 
-            var response = new DepatmentResponse
+            var response = new DepartmentResponse
                 (
                    dep.Id,
                    dep.Name,
@@ -62,7 +62,7 @@ namespace Rowad.ITAM.Application.Features.Department.Commands.UpdateDepartment
                    dep.IsDeleted
                 );
 
-            return ResultT<DepatmentResponse>.Success(response);
+            return ResultT<DepartmentResponse>.Success(response);
 
         }
     }

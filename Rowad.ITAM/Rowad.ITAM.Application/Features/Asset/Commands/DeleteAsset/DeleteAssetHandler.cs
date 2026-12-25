@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using Rowad.ITAM.Application.Comman.Interface;
 using Rowad.ITAM.Application.Features.Asset.Shared;
+using Rowad.ITAM.Domain.Enum;
 using Rowad.ITAM.Domain.Shared;
 using System;
 using System.Collections.Generic;
@@ -45,6 +46,11 @@ namespace Rowad.ITAM.Application.Features.Asset.Commands.DeleteAsset
             if (hasPendingRequest)
             {
                 return ResultT<AssetResponse>.Failure("Cant Delete an Asset Linked to a Pending Request .", ErrorType.Conflict);
+            }
+
+            if (asset.Status == AssetStatus.Assigned)
+            {
+                return ResultT<AssetResponse>.Failure("Cannot delete an assigned asset.",ErrorType.Conflict);
             }
 
             var hasOngoingMaintenace = await _context.MaintenanceRecords

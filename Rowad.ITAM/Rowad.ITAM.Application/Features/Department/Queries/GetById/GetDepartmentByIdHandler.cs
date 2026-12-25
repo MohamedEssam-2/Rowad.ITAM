@@ -13,13 +13,13 @@ using System.Threading.Tasks;
 
 namespace Rowad.ITAM.Application.Features.Department.Queries.GetById
 {
-    public class GetDepartmentByIdHandler(IApplicationDbContext _context) : IRequestHandler<GetDepartmentByIdQuery, ResultT<DepatmentResponse>>
+    public class GetDepartmentByIdHandler(IApplicationDbContext _context) : IRequestHandler<GetDepartmentByIdQuery, ResultT<DepartmentResponse>>
     {
-        public async Task<ResultT<DepatmentResponse>> Handle(GetDepartmentByIdQuery request, CancellationToken cancellationToken)
+        public async Task<ResultT<DepartmentResponse>> Handle(GetDepartmentByIdQuery request, CancellationToken cancellationToken)
         {
             var dep = await _context.Departments.AsNoTracking()
                        .Where(d => d.Id == request.Id )
-                       .Select(d => new DepatmentResponse(
+                       .Select(d => new DepartmentResponse(
                                  d.Id,
                                  d.Name,
                                  d.Code,
@@ -31,11 +31,11 @@ namespace Rowad.ITAM.Application.Features.Department.Queries.GetById
 
             if (dep == null)
             {
-                return ResultT<DepatmentResponse>.Failure($"Department With This Id Is Not Found {request.Id} .", ErrorType.NotFound);
+                return ResultT<DepartmentResponse>.Failure($"Department With This Id Is Not Found {request.Id} .", ErrorType.NotFound);
             }
    
 
-            return ResultT<DepatmentResponse>.Success(dep);
+            return ResultT<DepartmentResponse>.Success(dep);
         }
     }
 }

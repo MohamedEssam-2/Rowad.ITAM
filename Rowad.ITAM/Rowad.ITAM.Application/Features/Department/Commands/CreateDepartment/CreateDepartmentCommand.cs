@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace Rowad.ITAM.Application.Features.Department.Commands.CreateDepatment
 {
-    public record CreateDepartmentCommand(string Name , string Code , string Description , bool IsActive) : IRequest<ResultT<DepatmentResponse>>
+    public record CreateDepartmentCommand(string Name , string Code , string Description , bool IsActive) : IRequest<ResultT<DepartmentResponse>>
     {
     }
 }

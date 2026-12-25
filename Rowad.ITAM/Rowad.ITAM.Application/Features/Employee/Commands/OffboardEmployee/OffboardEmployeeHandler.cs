@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Rowad.ITAM.Application.Comman.Interface;
 using Rowad.ITAM.Application.Features.Employee.Commands.OffboardEmployee;
 using Rowad.ITAM.Domain.Entities;
+using Rowad.ITAM.Domain.Enum;
 using Rowad.ITAM.Domain.Shared;
 
 public class OffboardEmployeeHandler(IApplicationDbContext _context,UserManager<ApplicationUser> _userManager,ICurrentUserService _currentUser): IRequestHandler<OffboardEmployeeCommand, ResultT<OffboardEmployeeResponse>>
@@ -39,6 +40,29 @@ public class OffboardEmployeeHandler(IApplicationDbContext _context,UserManager<
         if (!user.IsActive)
         {
             return ResultT<OffboardEmployeeResponse>.Failure("User Is Not Active Already .", ErrorType.Conflict);
+        }
+
+        var activeRequests = await _context.AssetRequests
+                            .Where(r => r.EmployeeId == emp.Id &&
+                            (r.Status == AssetRequestStatus.Pending ||
+                             r.Status == AssetRequestStatus.Approved))
+                            .ToListAsync(cancellationToken);
+
+        foreach (var assetRequest in activeRequests)
+        {
+            assetRequest.Status = AssetRequestStatus.Cancelled;
+            assetRequest.UpdatedAt = DateTime.UtcNow;
+            assetRequest.UpdatedBy = userId;
+        }
+
+        var hasActiveAssignments = await _context.AssetAssignments
+            .AnyAsync(a => a.EmployeeId == emp.Id&& a.ReturnedAt == null, cancellationToken);
+
+        if (hasActiveAssignments)
+        {
+            return ResultT<OffboardEmployeeResponse>.Failure(
+                "Employee must return all assigned assets before offboarding.",
+                ErrorType.Conflict);
         }
 
         emp.IsDeleted = true;

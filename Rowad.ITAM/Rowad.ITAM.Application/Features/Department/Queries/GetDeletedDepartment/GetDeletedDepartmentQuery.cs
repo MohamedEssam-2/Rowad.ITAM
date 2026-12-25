@@ -10,5 +10,5 @@ namespace Rowad.ITAM.Application.Features.Department.Queries.GetDeletedDepartmen
         int PageSize = 5,
         int PageIndex = 1,
         string? Search = null
-    ) : IRequest<ResultT<PaginatedList<DepatmentResponse>>>;
+    ) : IRequest<ResultT<PaginatedList<DepartmentResponse>>>;
 }

@@ -45,7 +45,7 @@ namespace Rowad.ITAM.Infrastructure.Security
                 issuer: jwt.Issuer,
                 audience: jwt.Audience,
                 claims: claims,
-                expires: DateTime.Now.AddHours(jwt.DurationInHourse),
+                expires: DateTime.UtcNow.AddHours(jwt.DurationInHours),
                 signingCredentials: credentials
             );
             return  new JwtSecurityTokenHandler().WriteToken(token);

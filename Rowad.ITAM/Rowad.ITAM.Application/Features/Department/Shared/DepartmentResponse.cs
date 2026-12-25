@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Rowad.ITAM.Application.Features.Department.Shared
 { 
-    public record DepatmentResponse(
+    public record DepartmentResponse(
         int Id,
         string Name,
         string Code,

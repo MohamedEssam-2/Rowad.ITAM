@@ -14,22 +14,22 @@ namespace Rowad.ITAM.Application.Features.Department.Queries.GetAllDepartment
         IApplicationDbContext _context,
         ICurrentUserService _currentUserService,
         UserManager<ApplicationUser> _userManager)
-        : IRequestHandler<GetAllDepartmentQuery, ResultT<PaginatedList<DepatmentResponse>>>
+        : IRequestHandler<GetAllDepartmentQuery, ResultT<PaginatedList<DepartmentResponse>>>
     {
-        public async Task<ResultT<PaginatedList<DepatmentResponse>>> Handle(GetAllDepartmentQuery request,CancellationToken cancellationToken)
+        public async Task<ResultT<PaginatedList<DepartmentResponse>>> Handle(GetAllDepartmentQuery request,CancellationToken cancellationToken)
         {
             var userId = _currentUserService.UserId;
 
             if (string.IsNullOrEmpty(userId))
             {
-                return ResultT<PaginatedList<DepatmentResponse>>.Failure("User is not authorized.", ErrorType.Unauthorized);
+                return ResultT<PaginatedList<DepartmentResponse>>.Failure("User is not authorized.", ErrorType.Unauthorized);
             }
 
             var user = await _userManager.FindByIdAsync(userId);
 
             if (user == null)
             {
-                return ResultT<PaginatedList<DepatmentResponse>>.Failure("User not found.", ErrorType.NotFound);
+                return ResultT<PaginatedList<DepartmentResponse>>.Failure("User not found.", ErrorType.NotFound);
             }
 
             var roles = await _userManager.GetRolesAsync(user);
@@ -47,7 +47,7 @@ namespace Rowad.ITAM.Application.Features.Department.Queries.GetAllDepartment
 
                 if (managerId == null)
                 {
-                    return ResultT<PaginatedList<DepatmentResponse>>.Failure("Manager profile not found.", ErrorType.NotFound);
+                    return ResultT<PaginatedList<DepartmentResponse>>.Failure("Manager profile not found.", ErrorType.NotFound);
                 }
 
                 query = query.Where(d =>d.Employees.Any(e => e.ManagerId == managerId));
@@ -71,7 +71,7 @@ namespace Rowad.ITAM.Application.Features.Department.Queries.GetAllDepartment
                 .OrderBy(d => d.Id)
                 .Skip((request.PageIndex - 1) * request.PageSize)
                 .Take(request.PageSize)
-                .Select(d => new DepatmentResponse(
+                .Select(d => new DepartmentResponse(
                     d.Id,
                     d.Name,
                     d.Code,
@@ -81,7 +81,7 @@ namespace Rowad.ITAM.Application.Features.Department.Queries.GetAllDepartment
                 ))
                 .ToListAsync(cancellationToken);
 
-            var response = new PaginatedList<DepatmentResponse>
+            var response = new PaginatedList<DepartmentResponse>
             {
                 TotalCount = totalCount,
                 PageIndex = request.PageIndex,
@@ -89,7 +89,7 @@ namespace Rowad.ITAM.Application.Features.Department.Queries.GetAllDepartment
                 Data = departments
             };
 
-            return ResultT<PaginatedList<DepatmentResponse>>.Success(response);
+            return ResultT<PaginatedList<DepartmentResponse>>.Success(response);
         }
     }
 }

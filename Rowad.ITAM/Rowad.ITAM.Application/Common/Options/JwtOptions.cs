@@ -11,6 +11,6 @@ namespace Rowad.ITAM.Application.Comman.Options
         public string Key { get; set; } = null!;
         public string Issuer { get; set; } = null!;
         public string Audience { get; set; } = null!;
-        public int DurationInHourse { get; set; }
+        public int DurationInHours { get; set; }
     }
 }

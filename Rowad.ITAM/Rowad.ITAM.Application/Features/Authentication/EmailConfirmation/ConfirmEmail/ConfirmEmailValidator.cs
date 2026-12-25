@@ -8,9 +8,9 @@ using System.Threading.Tasks;
 
 namespace Rowad.ITAM.Application.Features.Authentication.EmailConfirmation.ConfirmEmailAsync
 {
-    public class ConfirmEmailValidatior : AbstractValidator<ConfirmEmailCommand>
+    public class ConfirmEmailValidator : AbstractValidator<ConfirmEmailCommand>
     {
-        public ConfirmEmailValidatior()
+        public ConfirmEmailValidator()
         {
             RuleFor(t => t.Token)
             .NotEmpty()

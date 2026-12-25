@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace Rowad.ITAM.Application.Features.Department.Commands.UpdateDepartment
 {
-    public record UpdateDepartmentCommand (int Id , string? Name , string? Code , string? Description , bool? IsActive) : IRequest<ResultT<DepatmentResponse>>
+    public record UpdateDepartmentCommand (int Id , string? Name , string? Code , string? Description , bool? IsActive) : IRequest<ResultT<DepartmentResponse>>
     {
     }
 }

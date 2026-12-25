@@ -111,6 +111,12 @@ namespace Rowad.ITAM.API
                 };
             });
 
+            builder.Services.AddControllers().AddJsonOptions(options =>
+             {
+                 options.JsonSerializerOptions.Converters.Add( new System.Text.Json.Serialization.JsonStringEnumConverter()
+                 );
+             });
+
             builder.Services.AddAuthorization();
 
             var app = builder.Build();

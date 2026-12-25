@@ -10,15 +10,15 @@ using Rowad.ITAM.Domain.Shared;
 
 namespace Rowad.ITAM.Application.Features.Department.Queries.GetDeletedDepartment
 {
-    public class GetDeletedDepartmentHandler(IApplicationDbContext _context,ICurrentUserService _currentUserService,UserManager<ApplicationUser> _userManager) : IRequestHandler<GetDeletedDepartmentQuery, ResultT<PaginatedList<DepatmentResponse>>>
+    public class GetDeletedDepartmentHandler(IApplicationDbContext _context,ICurrentUserService _currentUserService,UserManager<ApplicationUser> _userManager) : IRequestHandler<GetDeletedDepartmentQuery, ResultT<PaginatedList<DepartmentResponse>>>
     {
-        public async Task<ResultT<PaginatedList<DepatmentResponse>>> Handle(GetDeletedDepartmentQuery request,CancellationToken cancellationToken)
+        public async Task<ResultT<PaginatedList<DepartmentResponse>>> Handle(GetDeletedDepartmentQuery request,CancellationToken cancellationToken)
         {
             var userId = _currentUserService.UserId;
 
             if (string.IsNullOrWhiteSpace(userId))
             {
-                return ResultT<PaginatedList<DepatmentResponse>>.Failure("User is not authorized.",ErrorType.Unauthorized);
+                return ResultT<PaginatedList<DepartmentResponse>>.Failure("User is not authorized.",ErrorType.Unauthorized);
             }
 
             var query = _context.Departments
@@ -38,7 +38,7 @@ namespace Rowad.ITAM.Application.Features.Department.Queries.GetDeletedDepartmen
                 .OrderBy(d => d.Id)
                 .Skip((request.PageIndex - 1) * request.PageSize)
                 .Take(request.PageSize)
-                .Select(d => new DepatmentResponse(
+                .Select(d => new DepartmentResponse(
                     d.Id,
                     d.Name,
                     d.Code,
@@ -48,7 +48,7 @@ namespace Rowad.ITAM.Application.Features.Department.Queries.GetDeletedDepartmen
                 ))
                 .ToListAsync(cancellationToken);
 
-            var response = new PaginatedList<DepatmentResponse>
+            var response = new PaginatedList<DepartmentResponse>
             {
                 TotalCount = totalCount,
                 PageIndex = request.PageIndex,
@@ -56,7 +56,7 @@ namespace Rowad.ITAM.Application.Features.Department.Queries.GetDeletedDepartmen
                 Data = departments
             };
 
-            return ResultT<PaginatedList<DepatmentResponse>>.Success(response);
+            return ResultT<PaginatedList<DepartmentResponse>>.Success(response);
         }
     }
 }

@@ -8,6 +8,7 @@ using Rowad.ITAM.Application.Features.Asset.Commands.UpdateAsset;
 using Rowad.ITAM.Application.Features.Asset.Queries.GetAllAssets;
 using Rowad.ITAM.Application.Features.Asset.Queries.GetAllDeletedAssets;
 using Rowad.ITAM.Application.Features.Asset.Queries.GetAssetById;
+using Rowad.ITAM.Application.Features.Asset.Queries.GetAssetHistory;
 using Rowad.ITAM.Application.Features.AssetCategory.Commands.UpdateAssetCategory;
 using Rowad.ITAM.Application.Features.AssetCategory.Queries.GetAllAssetCategory;
 
@@ -74,6 +75,15 @@ namespace Rowad.ITAM.API.Controllers
         {
             var command = new RestoreAssetCommand(Id);
             var result = await _mediator.Send(command);
+            return HandleResult(result);
+        }
+
+        [HttpGet("{Id:int}/History")]
+        [Authorize(Roles = "Admin,ITStaff")]
+        public async Task<IActionResult> GetAssetHistory(int Id,[FromQuery] int PageIndex = 1,[FromQuery] int PageSize = 10)
+        {
+            var query = new GetAssetHistoryQuery(Id, PageIndex, PageSize);
+            var result = await _mediator.Send(query);
             return HandleResult(result);
         }
     }

@@ -4,5 +4,5 @@ using Rowad.ITAM.Domain.Shared;
 
 namespace Rowad.ITAM.Application.Features.Department.Commands.RestoreDepartment
 {
-    public record RestoreDepartmentCommand(int Id) : IRequest<ResultT<DepatmentResponse>>;
+    public record RestoreDepartmentCommand(int Id) : IRequest<ResultT<DepartmentResponse>>;
 }

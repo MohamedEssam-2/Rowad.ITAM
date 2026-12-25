@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace Rowad.ITAM.Application.Features.Department.Commands.DeleteDepartment
 {
-    public record DeleteDepartmentCommand(int Id) : IRequest<ResultT<DepatmentResponse>>
+    public record DeleteDepartmentCommand(int Id) : IRequest<ResultT<DepartmentResponse>>
     {
     }
 }

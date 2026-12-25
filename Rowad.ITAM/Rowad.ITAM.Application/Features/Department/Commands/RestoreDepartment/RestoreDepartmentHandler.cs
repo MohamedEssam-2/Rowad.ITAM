@@ -8,15 +8,15 @@ using Rowad.ITAM.Domain.Shared;
 
 namespace Rowad.ITAM.Application.Features.Department.Commands.RestoreDepartment
 {
-    public class RestoreDepartmentHandler(IApplicationDbContext _context , ICurrentUserService _currentUserService): IRequestHandler<RestoreDepartmentCommand, ResultT<DepatmentResponse>>
+    public class RestoreDepartmentHandler(IApplicationDbContext _context , ICurrentUserService _currentUserService): IRequestHandler<RestoreDepartmentCommand, ResultT<DepartmentResponse>>
     {
-        public async Task<ResultT<DepatmentResponse>> Handle(RestoreDepartmentCommand request,CancellationToken cancellationToken)
+        public async Task<ResultT<DepartmentResponse>> Handle(RestoreDepartmentCommand request,CancellationToken cancellationToken)
         {
             var userId = _currentUserService.UserId;
 
             if (string.IsNullOrEmpty(userId))
             {
-                return ResultT<DepatmentResponse>.Failure("Unauthorized.", ErrorType.Unauthorized);
+                return ResultT<DepartmentResponse>.Failure("Unauthorized.", ErrorType.Unauthorized);
             }
 
             var department = await _context.Departments
@@ -25,12 +25,12 @@ namespace Rowad.ITAM.Application.Features.Department.Commands.RestoreDepartment
 
             if (department == null)
             {
-                return ResultT<DepatmentResponse>.Failure("Department not found.", ErrorType.NotFound);
+                return ResultT<DepartmentResponse>.Failure("Department not found.", ErrorType.NotFound);
             }
 
             if (!department.IsDeleted)
             {
-                return ResultT<DepatmentResponse>.Failure("Department is not deleted.", ErrorType.Conflict);
+                return ResultT<DepartmentResponse>.Failure("Department is not deleted.", ErrorType.Conflict);
             }
 
 
@@ -38,7 +38,7 @@ namespace Rowad.ITAM.Application.Features.Department.Commands.RestoreDepartment
 
             if (nameExists)
             {
-                return ResultT<DepatmentResponse>.Failure("Another department already has this name.",ErrorType.Conflict);
+                return ResultT<DepartmentResponse>.Failure("Another department already has this name.",ErrorType.Conflict);
             }
             
             var codeExists = await _context.Departments
@@ -46,7 +46,7 @@ namespace Rowad.ITAM.Application.Features.Department.Commands.RestoreDepartment
 
             if (codeExists)
             {
-                return ResultT<DepatmentResponse>.Failure("Another department already has this code.", ErrorType.Conflict);
+                return ResultT<DepartmentResponse>.Failure("Another department already has this code.", ErrorType.Conflict);
             }
 
             department.IsDeleted = false;
@@ -58,7 +58,7 @@ namespace Rowad.ITAM.Application.Features.Department.Commands.RestoreDepartment
 
             await _context.SaveChangesAsync(cancellationToken);
 
-            var response = new DepatmentResponse(
+            var response = new DepartmentResponse(
                 department.Id,
                 department.Name,
                 department.Code,
@@ -67,7 +67,7 @@ namespace Rowad.ITAM.Application.Features.Department.Commands.RestoreDepartment
                 department.IsDeleted
             );
 
-            return ResultT<DepatmentResponse>.Success(response);
+            return ResultT<DepartmentResponse>.Success(response);
         }
     }
 }

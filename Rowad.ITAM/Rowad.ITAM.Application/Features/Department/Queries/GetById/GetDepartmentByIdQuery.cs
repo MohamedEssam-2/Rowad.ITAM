@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace Rowad.ITAM.Application.Features.Department.Queries.GetById
 {
-    public record GetDepartmentByIdQuery(int Id) :IRequest<ResultT<DepatmentResponse>>
+    public record GetDepartmentByIdQuery(int Id) :IRequest<ResultT<DepartmentResponse>>
     {
     }
 }
