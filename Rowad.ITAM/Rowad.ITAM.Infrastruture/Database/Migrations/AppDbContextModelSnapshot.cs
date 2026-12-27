@@ -407,7 +407,9 @@ namespace Rowad.ITAM.Infrastructure.Database.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("AssetId");
+                    b.HasIndex("AssetId")
+                        .IsUnique()
+                        .HasFilter("[ReturnedAt] IS NULL");
 
                     b.HasIndex("AssignedById");
 

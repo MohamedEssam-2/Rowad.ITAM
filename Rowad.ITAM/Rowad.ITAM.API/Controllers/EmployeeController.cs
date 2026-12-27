@@ -33,7 +33,7 @@ namespace Rowad.ITAM.API.Controllers
         }
 
         [HttpPatch("{Id:int}")]
-        [Authorize(Roles = "Admin,ITstaff")]
+        [Authorize(Roles = "Admin,ITStaff")]
         public async Task<IActionResult> UpdateEmplyeee(int Id, UpdateEmployeeRequest request, CancellationToken cancellationToken)
         {
             var command = new UpdateEmployeeCommand(Id, request.EmplyeeNumber, request.JobTitle, request.HireDate, request.DepartmentId, request.ManagerId);

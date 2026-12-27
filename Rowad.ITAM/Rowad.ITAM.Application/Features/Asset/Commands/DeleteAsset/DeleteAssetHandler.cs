@@ -28,6 +28,11 @@ namespace Rowad.ITAM.Application.Features.Asset.Commands.DeleteAsset
                 return ResultT<AssetResponse>.Failure("Asset Is not Found.", ErrorType.NotFound);
             }
 
+            if (asset.IsDeleted)
+            {
+                return ResultT<AssetResponse>.Failure("Asset is already deleted.", ErrorType.Conflict);
+            }
+
             var hasActiveAssignment = await _context.AssetAssignments
                             .AnyAsync(a => a.AssetId == request.Id && a.ReturnedAt == null, cancellationToken);
            
@@ -36,17 +41,6 @@ namespace Rowad.ITAM.Application.Features.Asset.Commands.DeleteAsset
                 return ResultT<AssetResponse>.Failure("Cant Delete an Asset with an Active Assignment ", ErrorType.Conflict);
             }
 
-            var hasPendingRequest = await _context.AssetAssignments
-                            .AnyAsync(a => a.AssetId == request.Id
-                                      && a.RequestId.HasValue
-                                      && a.Request != null
-                                      && a.Request.Status == Domain.Enum.AssetRequestStatus.Pending,
-                                      cancellationToken);
-
-            if (hasPendingRequest)
-            {
-                return ResultT<AssetResponse>.Failure("Cant Delete an Asset Linked to a Pending Request .", ErrorType.Conflict);
-            }
 
             if (asset.Status == AssetStatus.Assigned)
             {

@@ -28,10 +28,16 @@ namespace Rowad.ITAM.Application.Features.Asset.Commands.CreateAsset
                 return ResultT<AssetResponse>.Failure("Asset with the same AssetTag already exists.", ErrorType.Conflict);
             }
 
-            var SerialNumber = await _context.Assets.AnyAsync(a => a.SerialNumber == request.SerialNumber, cancellationToken);
-            if (SerialNumber)
+            if (!string.IsNullOrWhiteSpace(request.SerialNumber))
             {
-                return ResultT<AssetResponse>.Failure("Asset with the same SerialNumber already exists.", ErrorType.Conflict);
+                var serialNumberExists = await _context.Assets
+                    .AnyAsync(a => a.SerialNumber == request.SerialNumber,cancellationToken);
+
+                if (serialNumberExists)
+                {
+                    return ResultT<AssetResponse>.Failure(
+                        "Asset with the same SerialNumber already exists.",ErrorType.Conflict);
+                }
             }
 
             var category = await _context.AssetCategories.FirstOrDefaultAsync(a => a.Id == request.CategoryId, cancellationToken);

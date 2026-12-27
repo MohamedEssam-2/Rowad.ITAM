@@ -132,10 +132,10 @@ namespace Rowad.ITAM.Application.Features.Asset.Commands.UpdateAsset
                (
                    asset.Id,
                    asset.AssetTag,
-                   asset.SerialNumber ?? "N/A",
                    asset.Name,
-                   asset.Brand ?? "N/A",
+                   asset.SerialNumber ?? "N/A",
                    asset.Model ?? "N/A",
+                   asset.Brand ?? "N/A",
                    asset.CategoryId,
                    asset.PurchaseDate,
                    asset.PurchasePrice,

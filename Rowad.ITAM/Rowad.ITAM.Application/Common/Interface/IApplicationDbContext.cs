@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage;
 using Rowad.ITAM.Domain.Entities;
 using System;
 using System.Collections.Generic;
@@ -19,7 +20,7 @@ namespace Rowad.ITAM.Application.Comman.Interface
         public DbSet<AssetAssignment> AssetAssignments { get; }
         public DbSet<MaintenanceRecord> MaintenanceRecords { get; }
         Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
-
+        Task<IDbContextTransaction> BeginTransactionAsync(CancellationToken cancellationToken = default);
 
     }
 }

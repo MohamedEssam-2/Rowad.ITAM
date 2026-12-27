@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage;
 using Rowad.ITAM.Application.Comman.Interface;
 using Rowad.ITAM.Domain.Entities;
 
@@ -33,4 +34,9 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>, IApplicationDbCo
         modelBuilder.ApplyConfigurationsFromAssembly(
             typeof(AppDbContext).Assembly);
     }
+    public async Task<IDbContextTransaction> BeginTransactionAsync(CancellationToken cancellationToken = default)
+    {
+        return await Database.BeginTransactionAsync(cancellationToken);
+    }
+
 }

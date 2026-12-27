@@ -15,7 +15,9 @@ namespace Rowad.ITAM.Application.Features.Employee.Commands.UpdateEmployee
         string? JobTitle,
         DateTime? HireDate,
         int? DepartmentId,
-        int? ManagerId) : IRequest<ResultT<UpdateEmployeeResponse>>
+        int? ManagerId,
+        bool RemoveManager = false) : IRequest<ResultT<UpdateEmployeeResponse>>
+
     {
     }
 }

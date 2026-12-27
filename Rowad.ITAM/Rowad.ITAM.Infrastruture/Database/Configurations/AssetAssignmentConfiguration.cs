@@ -44,6 +44,10 @@ namespace Rowad.ITAM.Infrastructure.Database.Configurations
             builder.HasIndex(a => a.RequestId);
             builder.HasIndex(a => a.AssignedById);
 
+            builder.HasIndex(a => a.AssetId)
+              .IsUnique()
+              .HasFilter("[ReturnedAt] IS NULL");
+
         }
     }
 }
