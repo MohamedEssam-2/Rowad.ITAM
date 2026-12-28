@@ -38,7 +38,7 @@ namespace Rowad.ITAM.Application.Features.Department.Queries.GetAllDepartment
                 .AsNoTracking();
 
             // Manager can only see departments that contain their direct employees.
-            if (roles.Contains("Manager") &&!roles.Contains("Admin") &&!roles.Contains("ITstaff"))
+            if (roles.Contains("Manager") &&!roles.Contains("Admin") &&!roles.Contains("ITStaff"))
             {
                 var managerId = await _context.EmployeeProfile
                     .Where(e => e.UserId == userId)

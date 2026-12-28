@@ -18,7 +18,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Rowad.ITAM.Application\Rowad.ITAM.Application.csproj" />
-    <ProjectReference Include="..\Rowad.ITAM.Infrastruture\Rowad.ITAM.Infrastructure.csproj" />
+	  <ProjectReference Include="..\Rowad.ITAM.Infrastructure\Rowad.ITAM.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

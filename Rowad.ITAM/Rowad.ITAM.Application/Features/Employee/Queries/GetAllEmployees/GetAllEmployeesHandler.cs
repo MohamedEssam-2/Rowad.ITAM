@@ -33,7 +33,7 @@ namespace Rowad.ITAM.Application.Features.Employee.Queris.GetAllEmplloyees
 
             var roles = await _userManager.GetRolesAsync(user);
 
-            if (roles.Contains("Manager") &&!roles.Contains("Admin") &&!roles.Contains("ITstaff"))
+            if (roles.Contains("Manager") &&!roles.Contains("Admin") &&!roles.Contains("ITStaff"))
             {
                 var managerId = await _context.EmployeeProfile
                     .Where(e => e.UserId == userId)

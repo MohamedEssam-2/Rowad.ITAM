@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using Rowad.ITAM.Application.Comman.Interface;
 using Rowad.ITAM.Application.Features.Asset.Shared;
+using Rowad.ITAM.Domain.Enum;
 using Rowad.ITAM.Domain.Shared;
 using System;
 using System.Collections.Generic;
@@ -117,6 +118,19 @@ namespace Rowad.ITAM.Application.Features.Asset.Commands.UpdateAsset
 
             if (request.Status.HasValue)
             {
+                var hasActiveAssignment = await _context.AssetAssignments
+                    .AnyAsync(a => a.AssetId == asset.Id &&a.ReturnedAt == null,cancellationToken);
+
+                if ( hasActiveAssignment && request.Status.Value != asset.Status)
+                {
+                    return ResultT<AssetResponse>.Failure( "Cannot change asset status while it has an active assignment.", ErrorType.Conflict);
+                }
+
+                if (!hasActiveAssignment && request.Status.Value == AssetStatus.Assigned)
+                {
+                    return ResultT<AssetResponse>.Failure("Cannot manually assign an asset. Use the Asset Assignment workflow.", ErrorType.Validation);
+                }
+
                 asset.Status = request.Status.Value;
             }
 

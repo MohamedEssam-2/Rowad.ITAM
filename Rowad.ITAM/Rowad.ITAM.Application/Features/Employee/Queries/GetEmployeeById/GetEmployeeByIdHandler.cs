@@ -35,7 +35,7 @@ namespace Rowad.ITAM.Application.Features.Employee.Queris.GetEmployeeById
                 .Where(e => e.Id == request.Id);
 
             // Manager can only access his subordinates
-            if (roles.Contains("Manager") &&!roles.Contains("Admin") && !roles.Contains("ITstaff"))
+            if (roles.Contains("Manager") &&!roles.Contains("Admin") && !roles.Contains("ITStaff"))
             {
                 var managerId = await _context.EmployeeProfile
                     .Where(e => e.UserId == userId)

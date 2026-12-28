@@ -44,7 +44,7 @@ namespace Rowad.ITAM.Application.Features.Department.Queries.GetAllEmployeesByDe
                 .Where(e => e.DepartmentId == request.Id);
 
             // Manager access restriction
-            if (roles.Contains("Manager") && !roles.Contains("Admin") && !roles.Contains("ITstaff"))
+            if (roles.Contains("Manager") && !roles.Contains("Admin") && !roles.Contains("ITStaff"))
             {
                 var managerId = await _context.EmployeeProfile
                     .Where(e => e.UserId == userId)
