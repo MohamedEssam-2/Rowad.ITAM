@@ -19,6 +19,7 @@ namespace Rowad.ITAM.Application.Comman.Interface
         public DbSet<AssetRequest> AssetRequests { get; }
         public DbSet<AssetAssignment> AssetAssignments { get; }
         public DbSet<MaintenanceRecord> MaintenanceRecords { get; }
+       public DbSet<RefreshToken> RefreshTokens { get; }
         Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
         Task<IDbContextTransaction> BeginTransactionAsync(CancellationToken cancellationToken = default);
 

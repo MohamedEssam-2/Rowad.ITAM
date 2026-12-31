@@ -27,6 +27,8 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>, IApplicationDbCo
 
     public DbSet<EmployeeProfile> EmployeeProfile => Set<EmployeeProfile>();
 
+    public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);

@@ -10,5 +10,7 @@ namespace Rowad.ITAM.Application.Comman.Interface
     public interface ITokenServices
     {
         public Task<string> GenerateAccessToken(ApplicationUser user);
+        public string GenerateRefreshToken();
+        public string HashToken(string token);
     }
 }

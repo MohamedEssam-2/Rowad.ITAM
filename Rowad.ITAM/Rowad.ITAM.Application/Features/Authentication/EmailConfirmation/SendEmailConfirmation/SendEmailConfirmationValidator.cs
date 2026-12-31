@@ -7,9 +7,9 @@ using System.Threading.Tasks;
 
 namespace Rowad.ITAM.Application.Features.Authentication.EmailConfirmation.SendEmailConfirmation
 {
-    public class SendEmailConfirmationValidatior : AbstractValidator<SendEmailConfirmationCommand>
+    public class SendEmailConfirmationValidator : AbstractValidator<SendEmailConfirmationCommand>
     {
-        public SendEmailConfirmationValidatior()
+        public SendEmailConfirmationValidator()
         {
             RuleFor(e => e.Email)
             .EmailAddress()

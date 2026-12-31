@@ -10,6 +10,8 @@ using Rowad.ITAM.Application.Features.Authentication.EmailConfirmation.ResendEma
 using Rowad.ITAM.Application.Features.Authentication.EmailConfirmation.SendEmailConfirmation;
 using Rowad.ITAM.Application.Features.Authentication.ForgetPassword;
 using Rowad.ITAM.Application.Features.Authentication.Login;
+using Rowad.ITAM.Application.Features.Authentication.Logout;
+using Rowad.ITAM.Application.Features.Authentication.RefreshToken;
 using Rowad.ITAM.Application.Features.Authentication.Register;
 using Rowad.ITAM.Application.Features.Authentication.ResetPassword;
 using Rowad.ITAM.Application.Features.Authentication.Users.Commands.DeleteUser;
@@ -40,7 +42,23 @@ namespace Rowad.ITAM.API.Controllers
             var result = await _mediator.Send(command);
             return HandleResult(result);
         }
-        
+
+        [HttpPost("RefreshToken")]
+        [AllowAnonymous]
+        public async Task<IActionResult> RefreshToken([FromBody] RefreshTokenCommand command, CancellationToken cancellationToken)
+        {
+            var result = await _mediator.Send( command,cancellationToken);
+            return HandleResult(result);
+        }
+
+        [HttpPost("Logout")]
+        [AllowAnonymous]
+        public async Task<IActionResult> Logout([FromBody] LogoutCommand command,CancellationToken cancellationToken)
+        {
+            var result = await _mediator.Send(command, cancellationToken);
+            return HandleResult(result);
+        }
+
         [HttpGet("EmailConfirmation")]
         [AllowAnonymous]
         public async Task<IActionResult> GetEmailConfirmation([FromQuery] ConfirmEmailCommand command)
